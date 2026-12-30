@@ -53,3 +53,10 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Local configuration and reference uploads
+.env
+.env.*
+!.env.example
+/attached_assets/IMG_4141_1798594945669.jpeg
+/attached_assets/IMG_4142_1798595041034.jpeg
