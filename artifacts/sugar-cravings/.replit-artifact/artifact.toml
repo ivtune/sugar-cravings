@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "SUGAR CRAVINGS"
+description = "A Nigerian cake and confectionery brand website for exploring cakes by occasion and planning personalised cake enquiries."
+version = "1.0.0"
+id = "artifacts/sugar-cravings"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19706
+
+[services.development]
+run = "pnpm --filter @workspace/sugar-cravings run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sugar-cravings", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sugar-cravings/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19706"
+BASE_PATH = "/"
